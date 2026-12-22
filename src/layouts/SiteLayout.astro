@@ -12,6 +12,8 @@ interface Props {
   keywords?: string[];
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  ogImage?: string;
+  ogType?: string;
 }
 
 const {
@@ -21,10 +23,12 @@ const {
   keywords = [],
   jsonLd = [],
   noindex = false,
+  ogImage,
+  ogType = 'website',
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, company.url).toString();
-const socialImage = new URL('/social-card.svg', company.url).toString();
+const socialImage = ogImage ?? new URL('/social-card.svg', company.url).toString();
 const businessImage = new URL('/images/ar-condicionado-instalado-residencial.jpg', company.url).toString();
 const googleBusinessProfile = 'https://maps.app.goo.gl/5e4QZ7EFmxRY7Y5H7';
 const organizationId = `${company.url}/#organization`;
@@ -105,7 +109,7 @@ const graph = [...baseSchemas, ...jsonLd];
     <title>{title}</title>
 
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={company.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

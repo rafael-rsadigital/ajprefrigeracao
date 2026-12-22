@@ -1,0 +1,89 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { company, serviceBySlug, whatsAppUrl } from '../../data/site';
+import { blogPosts, formatBlogDate, type BlogPost } from '../../data/blog';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const service = post.serviceSlug ? serviceBySlug[post.serviceSlug] : undefined;
+const whatsapp = whatsAppUrl(
+  company.whatsappPrimary,
+  `Olá! Acessei o blog da A. J. P. Refrigeração e gostaria de solicitar atendimento em São José dos Campos.`,
+);
+
+const jsonLd = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${company.url}/blog/${post.slug}/#article`,
+    headline: post.title,
+    description: post.description,
+    image: post.image,
+    datePublished: post.date,
+    inLanguage: 'pt-BR',
+    author: { '@id': `${company.url}/#organization` },
+    publisher: { '@id': `${company.url}/#organization` },
+    mainEntityOfPage: `${company.url}/blog/${post.slug}/`,
+    about: { '@id': `${company.url}/#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${company.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${company.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `${company.url}/blog/${post.slug}/` },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title={`${post.title} | AJP Refrigeração`}
+  description={post.description}
+  canonicalPath={`/blog/${post.slug}/`}
+  ogImage={post.image}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="section">
+    <div class="narrow">
+      <p class="eyebrow">Blog · São José dos Campos</p>
+      <h1 class="blog-article__title">{post.title}</h1>
+      <p class="blog-article__date">
+        <time datetime={post.date}>{formatBlogDate(post.date)}</time>
+      </p>
+
+      <figure class="blog-article__image">
+        <img src={post.image} alt={post.imageAlt} />
+      </figure>
+
+      <div class="blog-article__body">
+        {post.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <div class="blog-article__actions">
+        <a class="button button--primary" href={whatsapp} target="_blank" rel="noreferrer">
+          Falar pelo WhatsApp ↗
+        </a>
+        {service && (
+          <a class="button button--secondary" href={`/${service.slug}/`}>
+            Ver {service.title.toLowerCase()} →
+          </a>
+        )}
+        {post.googlePostUrl && (
+          <a class="button button--secondary" href={post.googlePostUrl} target="_blank" rel="noopener noreferrer">
+            Ver postagem no Google ↗
+          </a>
+        )}
+      </div>
+
+      <p class="blog-article__back"><a href="/blog/">← Todas as atualizações</a></p>
+    </div>
+  </article>
+</SiteLayout>

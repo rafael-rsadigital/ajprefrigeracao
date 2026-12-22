@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FAQ from '../components/FAQ.astro';
 import { company, homepageFaqs, regions, services, whatsAppUrl } from '../data/site';
+import { sortedBlogPosts, formatBlogDate } from '../data/blog';
 
 const primaryWhatsApp = whatsAppUrl(company.whatsappPrimary, 'Olá! Acessei o site da A. J. P. Refrigeração e gostaria de solicitar atendimento em São José dos Campos.');
 const jsonLd = [
@@ -129,6 +130,33 @@ const jsonLd = [
         {regions.map((region) => <div class="region-card"><h3>{region.label}</h3><ul>{region.places.slice(0, 4).map((place) => <li>{place}</li>)}</ul></div>)}
       </div>
       <div class="hero-actions"><a class="button button--secondary" href="/area-de-atendimento/">Ver bairros e regiões <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="blog-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Blog</p>
+          <h2 id="blog-title">Atualizações mais recentes</h2>
+        </div>
+        <a class="button button--secondary" href="/blog/">Ver todas →</a>
+      </div>
+      <div class="blog-grid">
+        {sortedBlogPosts.slice(0, 3).map((post) => (
+          <article class="blog-card">
+            <a class="blog-card__image" href={`/blog/${post.slug}/`}>
+              <img src={post.image} alt={post.imageAlt} loading="lazy" />
+            </a>
+            <div class="blog-card__body">
+              <time datetime={post.date}>{formatBlogDate(post.date)}</time>
+              <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+              <p>{post.description}</p>
+              <a class="blog-card__link" href={`/blog/${post.slug}/`}>Ler atualização →</a>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 

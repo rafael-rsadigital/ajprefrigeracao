@@ -19,6 +19,7 @@ export const navItems = [
   { label: 'Serviços', href: '/#servicos' },
   { label: 'Área de atendimento', href: '/area-de-atendimento/' },
   { label: 'Sobre', href: '/#sobre' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Contato', href: '/#contato' },
 ] as const;
 

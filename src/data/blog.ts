@@ -1,0 +1,77 @@
+// Postagens do blog alimentadas pelas atualizações publicadas no Perfil da
+// Empresa da AJP Refrigeração no Google. A sincronização automática importa
+// apenas postagens LIVE novas, deduplicando pelo googlePostName.
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string; // AAAA-MM-DD
+  paragraphs: string[];
+  image: string;
+  imageAlt: string;
+  serviceSlug?: string;
+  googlePostUrl?: string;
+  googlePostName?: string;
+};
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: 'instalacao-e-manutencao-de-ar-condicionado-em-sao-jose-dos-campos',
+    title: 'Instalação e manutenção de ar-condicionado em São José dos Campos',
+    description:
+      'Instalação, manutenção preventiva e corretiva, conserto, higienização e infraestrutura de ar-condicionado em São José dos Campos, além de geladeiras e freezers.',
+    date: '2026-11-23',
+    paragraphs: [
+      'Precisa instalar ou fazer a manutenção do seu ar-condicionado em São José dos Campos?',
+      'A AJP Refrigeração trabalha com instalação de ar-condicionado, manutenção preventiva e corretiva, conserto, higienização e infraestrutura para climatização de ambientes.',
+      'Também realizamos manutenção de geladeiras e freezers, atendendo residências e estabelecimentos comerciais.',
+      'Atendemos a região central, Zona Sul e demais bairros de São José dos Campos – SP.',
+      'Entre em contato com a AJP Refrigeração e solicite seu orçamento!',
+    ],
+    image:
+      'https://lh3.googleusercontent.com/p/AF1QipMMr7GrPY77zj77YS_tgCwxJbMYwWbpbBRTRXor=w1200',
+    imageAlt: 'Serviço de ar-condicionado da AJP Refrigeração em São José dos Campos',
+    serviceSlug: 'instalacao-de-ar-condicionado',
+    googlePostUrl:
+      'https://local.google.com/place?id=15944358797666874442&use=posts&lpsid=CAIQACoeChxtc3BfaDpnbURtdEo2QTFnQVktRXp1bTM5c3dR',
+    googlePostName:
+      'accounts/106010659969720766631/locations/3984262458105577973/localPosts/326330537081918918',
+  },
+  {
+    slug: 'ar-condicionado-e-refrigeracao-em-sao-jose-dos-campos',
+    title: 'Ar-condicionado e refrigeração em São José dos Campos',
+    description:
+      'Instalação, manutenção, conserto e higienização de ar-condicionado, infraestrutura para equipamentos e manutenção de geladeiras e freezers em São José dos Campos.',
+    date: '2026-11-23',
+    paragraphs: [
+      'Ar-condicionado e refrigeração em São José dos Campos!',
+      'A AJP Refrigeração oferece serviços de instalação, manutenção, conserto e higienização de ar-condicionado, além de infraestrutura para instalação de equipamentos.',
+      'Também trabalhamos com manutenção de geladeiras e freezers, atendendo residências e estabelecimentos comerciais.',
+      'Nosso atendimento abrange a região central, Zona Sul e demais bairros de São José dos Campos – SP.',
+      'Conte com profissionais para cuidar dos seus equipamentos de climatização e refrigeração, com atenção e qualidade em cada serviço.',
+      'Entre em contato e solicite seu orçamento!',
+    ],
+    image:
+      'https://lh3.googleusercontent.com/p/AF1QipM8kqnudbcrOKwYchY6xWBWxQ-xMWVxiuR7we7T=w1200',
+    imageAlt: 'Ar-condicionado e refrigeração da AJP Refrigeração em São José dos Campos',
+    serviceSlug: 'manutencao-de-ar-condicionado',
+    googlePostUrl:
+      'https://local.google.com/place?id=15944358797666874442&use=posts&lpsid=CAIQACoeChxtc3BfaDp3amtBTmYwS00xcWJFVjBacXJxbjF3',
+    googlePostName:
+      'accounts/106010659969720766631/locations/3984262458105577973/localPosts/2684982900559378232',
+  },
+];
+
+export const sortedBlogPosts = [...blogPosts].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
+
+export function formatBlogDate(date: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
