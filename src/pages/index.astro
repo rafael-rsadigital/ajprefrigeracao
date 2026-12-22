@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import FAQ from '../components/FAQ.astro';
-import { company, homepageFaqs, regions, services, whatsAppUrl } from '../data/site';
+import { company, googleProfileUrl, googleReviews, homepageFaqs, regions, services, whatsAppUrl } from '../data/site';
 import { sortedBlogPosts, formatBlogDate } from '../data/blog';
 
 const primaryWhatsApp = whatsAppUrl(company.whatsappPrimary, 'Olá! Acessei o site da A. J. P. Refrigeração e gostaria de solicitar atendimento em São José dos Campos.');
@@ -25,7 +25,7 @@ const jsonLd = [
 ---
 <SiteLayout
   title="Ar-condicionado e refrigeração em São José dos Campos | AJP"
-  description="Instalação, manutenção e higienização de ar-condicionado. Conserto de geladeiras e freezers em São José dos Campos e região. Fale com a A. J. P. Refrigeração."
+  description="Instalação, manutenção, higienização e conserto de ar-condicionado, infraestrutura e conserto de geladeiras e freezers em São José dos Campos."
   canonicalPath="/"
   keywords={['refrigeração em São José dos Campos', 'ar-condicionado em SJC', 'conserto de geladeira', 'conserto de freezer', 'A. J. P. Refrigeração']}
   jsonLd={jsonLd}
@@ -35,7 +35,7 @@ const jsonLd = [
       <div>
         <p class="eyebrow">A. J. P. Refrigeração · São José dos Campos</p>
         <h1 id="hero-title">Ar-condicionado e refrigeração em São José dos Campos</h1>
-        <p class="lede">Instalação, manutenção e higienização de ar-condicionado. Conserto de geladeiras e freezers.</p>
+        <p class="lede">Instalação, manutenção, higienização e conserto de ar-condicionado, infraestrutura em obra e conserto de geladeiras e freezers.</p>
         <div class="hero-actions">
           <a class="button button--primary" href={primaryWhatsApp} target="_blank" rel="noreferrer">Solicitar atendimento <span aria-hidden="true">↗</span></a>
           <a class="button button--secondary" href="#servicos">Ver serviços <span aria-hidden="true">↓</span></a>
@@ -55,7 +55,7 @@ const jsonLd = [
         <h2 id="sobre-title">Serviços de refrigeração em São José dos Campos</h2>
       </div>
       <div class="section-copy">
-        <p>A A. J. P. Refrigeração trabalha com instalação, manutenção e higienização de ar-condicionado, além de conserto de geladeiras e freezers.</p>
+        <p>A A. J. P. Refrigeração trabalha com instalação, manutenção, higienização e conserto de ar-condicionado, infraestrutura para climatização em obra ou reforma e conserto de geladeiras e freezers.</p>
         <p>O atendimento abrange São José dos Campos e região. Para consultar disponibilidade, entre em contato pelo WhatsApp.</p>
       </div>
     </div>
@@ -99,6 +99,29 @@ const jsonLd = [
           <figcaption>Higienização de ar-condicionado</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+
+  <section class="section" aria-labelledby="avaliacoes-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-heading">
+          <p class="section-kicker">Avaliações no Google</p>
+          <h2 id="avaliacoes-title">Quem chamou a AJP, avaliou</h2>
+        </div>
+        <p>Nota 5,0 no Perfil da Empresa no Google. Avaliações reais de clientes, publicadas como foram escritas.</p>
+      </div>
+      <div class="review-grid">
+        {googleReviews.map((review) => (
+          <article class="review-card">
+            <p class="review-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</p>
+            <blockquote>{review.text}</blockquote>
+            <p class="review-author">{review.author} · <time datetime={review.date}>{new Date(review.date + 'T12:00:00').toLocaleDateString('pt-BR')}</time></p>
+          </article>
+        ))}
+      </div>
+      <div class="hero-actions"><a class="button button--secondary" href={googleProfileUrl} target="_blank" rel="noopener noreferrer">Ver avaliações no Google <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
@@ -174,7 +197,7 @@ const jsonLd = [
       <div><h2>Precisa de um serviço de refrigeração?</h2><p>Fale com a A. J. P. Refrigeração pelo WhatsApp ou consulte o perfil da empresa no Google.</p></div>
       <div class="cta-actions">
         <a class="button button--on-dark" href={primaryWhatsApp} target="_blank" rel="noreferrer">Falar pelo WhatsApp ↗</a>
-        <a class="button button--secondary" href="https://maps.app.goo.gl/5e4QZ7EFmxRY7Y5H7" target="_blank" rel="noopener noreferrer">Perfil no Google ↗</a>
+        <a class="button button--secondary" href={googleProfileUrl} target="_blank" rel="noopener noreferrer">Perfil no Google ↗</a>
         <a class="button button--secondary" href={company.instagramUrl} target="_blank" rel="noreferrer">Instagram ↗</a>
       </div>
     </div>

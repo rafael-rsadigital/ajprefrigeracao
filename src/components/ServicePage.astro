@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import FAQ from './FAQ.astro';
-import { company, serviceBySlug, whatsAppUrl } from '../data/site';
+import { company, regions, serviceBySlug, whatsAppUrl } from '../data/site';
 import type { Service } from '../data/site';
 
 interface Props { service: Service }
@@ -37,8 +37,8 @@ const jsonLd = [
 ];
 ---
 <SiteLayout
-  title={`${service.title} em São José dos Campos | A. J. P. Refrigeração`}
-  description={`${service.title} em São José dos Campos e região. Consulte a A. J. P. Refrigeração e solicite atendimento pelo WhatsApp.`}
+  title={`${service.title} em São José dos Campos | AJP`}
+  description={service.seoDescription}
   canonicalPath={canonicalPath}
   keywords={[`${service.title} em São José dos Campos`, service.shortTitle, 'A. J. P. Refrigeração', 'São José dos Campos']}
   jsonLd={jsonLd}
@@ -65,6 +65,8 @@ const jsonLd = [
         <ul class="fact-list">
           {service.problems.map((problem) => <li>{problem}</li>)}
         </ul>
+        <h2>Bairros atendidos em São José dos Campos</h2>
+        <p>O atendimento abrange São José dos Campos e região, incluindo {regions.map((region) => `${region.label} (${region.places.slice(0, 3).join(', ')})`).join('; ')}. Consulte a disponibilidade para o seu bairro pelo WhatsApp ou veja a <a href="/area-de-atendimento/">área de atendimento completa</a>.</p>
         <h2>Informações para solicitar o serviço</h2>
         <p>Ao entrar em contato, informe a marca e o modelo do equipamento, descreva o que precisa e indique o bairro em São José dos Campos. Essas informações ajudam a entender a solicitação e verificar a disponibilidade do atendimento.</p>
       </article>
