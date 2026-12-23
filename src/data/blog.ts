@@ -16,6 +16,27 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'instalacao-de-ar-condicionado-em-sao-jose-dos-campos',
+    title: 'Instalação de ar-condicionado em São José dos Campos',
+    description:
+      'Instalação de ar-condicionado em residências e comércios em São José dos Campos, com atenção ao posicionamento da evaporadora e da condensadora.',
+    date: '2026-12-23',
+    paragraphs: [
+      'Comprou um ar-condicionado novo ou vai trocar o aparelho de lugar em São José dos Campos?',
+      'A AJP Refrigeração realiza instalação de ar-condicionado em residências e comércios, com atenção ao posicionamento da evaporadora e da condensadora, às conexões e ao funcionamento do equipamento depois de instalado.',
+      'Para consultar o serviço, informe a marca e o modelo do aparelho, a capacidade em BTUs, o bairro e se o local já tem infraestrutura para a instalação.',
+      'Atendimento em São José dos Campos e região.',
+    ],
+    image:
+      'https://lh3.googleusercontent.com/p/AF1QipNVvKcapfEtnACCvp9Cp1QAQMJl4SqyswAp-nml=w1200',
+    imageAlt: 'Instalação de ar-condicionado da AJP Refrigeração em São José dos Campos',
+    serviceSlug: 'instalacao-de-ar-condicionado',
+    googlePostUrl:
+      'https://local.google.com/place?id=15944358797666874442&use=posts&lpsid=CAIQACoeChxtc3BfaDp2bmZ2UV9oX1dMYjRTRWR5SnRPYUFR',
+    googlePostName:
+      'accounts/106010659969720766631/locations/3984262458105577973/localPosts/8809940982154341905',
+  },
+  {
     slug: 'instalacao-e-manutencao-de-ar-condicionado-em-sao-jose-dos-campos',
     title: 'Instalação e manutenção de ar-condicionado em São José dos Campos',
     description:
