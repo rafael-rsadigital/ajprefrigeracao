@@ -16,6 +16,26 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'conserto-de-ar-condicionado-em-sao-jose-dos-campos',
+    title: 'Conserto de ar-condicionado em São José dos Campos',
+    description:
+      'Conserto de ar-condicionado em São José dos Campos com avaliação da falha, para aparelhos que não ligam, fazem ruído ou perderam rendimento.',
+    date: '2026-12-27',
+    paragraphs: [
+      'Ar-condicionado que não liga, apresenta ruído ou parou de climatizar como antes precisa de avaliação técnica.',
+      'A AJP Refrigeração faz conserto de ar-condicionado em São José dos Campos, avaliando a falha do equipamento antes de indicar o reparo, para o cliente entender o que aconteceu com o aparelho.',
+      'Ao chamar, informe a marca e o modelo, descreva o sintoma e diga há quanto tempo o problema aparece. Isso ajuda a preparar o atendimento.',
+    ],
+    image:
+      'https://lh3.googleusercontent.com/p/AF1QipPLTpsDRijqdOflGNTckCdgRKNJLOAIEKxVMhhz=w1200',
+    imageAlt: 'Conserto de ar-condicionado da AJP Refrigeração em São José dos Campos',
+    serviceSlug: 'conserto-de-ar-condicionado',
+    googlePostUrl:
+      'https://local.google.com/place?id=15944358797666874442&use=posts&lpsid=CAIQACoeChxtc3BfaDpYNXMtMzZnS1kyVEkxSlFra01jdWtn',
+    googlePostName:
+      'accounts/106010659969720766631/locations/3984262458105577973/localPosts/3813033160334694275',
+  },
+  {
     slug: 'instalacao-de-ar-condicionado-em-sao-jose-dos-campos',
     title: 'Instalação de ar-condicionado em São José dos Campos',
     description:
