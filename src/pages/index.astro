@@ -107,23 +107,166 @@ const jsonLd = [
     <div class="container">
       <div class="section-head">
         <div class="section-heading">
-          <p class="section-kicker">Avaliações no Google</p>
+          <p class="section-kicker">Depoimentos</p>
           <h2 id="avaliacoes-title">Quem chamou a AJP, avaliou</h2>
         </div>
-        <p>Nota 5,0 no Perfil da Empresa no Google. Avaliações reais de clientes, publicadas como foram escritas.</p>
+        <p>Nota 5,0 no Perfil da Empresa no <span class="google-word" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span>. Avaliações reais de clientes, publicadas como foram escritas.</p>
       </div>
-      <div class="review-grid">
-        {googleReviews.map((review) => (
-          <article class="review-card">
-            <p class="review-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</p>
-            <blockquote>{review.text}</blockquote>
-            <p class="review-author">{review.author} · <time datetime={review.date}>{new Date(review.date + 'T12:00:00').toLocaleDateString('pt-BR')}</time></p>
-          </article>
-        ))}
+      <div class="review-carousel" data-review-carousel role="region" aria-roledescription="carrossel" aria-label="Avaliações de clientes no Google">
+        <div class="review-carousel__viewport" data-carousel-viewport>
+          <div class="review-carousel__track" data-carousel-track>
+            {googleReviews.map((review) => (
+              <article class="review-card" data-review-card>
+                <header class="review-card__head">
+                  <span class="review-avatar">
+                    <span aria-hidden="true">{review.author.charAt(0)}</span>
+                    <img src={review.photoUrl} alt="" width="96" height="96" loading="lazy" referrerpolicy="no-referrer" draggable="false" />
+                  </span>
+                  <div>
+                    <p class="review-author">{review.author}</p>
+                    <time datetime={review.date}>{new Date(review.date + 'T12:00:00').toLocaleDateString('pt-BR')}</time>
+                  </div>
+                </header>
+                <p class="review-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</p>
+                <blockquote>{review.text}</blockquote>
+                {review.text.length > 260 && (
+                  <button class="review-more" type="button" aria-expanded="false" data-review-more>Ler mais</button>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="review-carousel__progress" aria-hidden="true"><span data-carousel-progress></span></div>
       </div>
       <div class="hero-actions"><a class="button button--secondary" href={googleProfileUrl} target="_blank" rel="noopener noreferrer">Ver avaliações no Google <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
+
+  <script>
+    const carousel = document.querySelector('[data-review-carousel]');
+    if (carousel) {
+      const viewport = carousel.querySelector('[data-carousel-viewport]');
+      const track = carousel.querySelector('[data-carousel-track]');
+      const progress = carousel.querySelector('[data-carousel-progress]');
+      const originals = Array.from(track.querySelectorAll('[data-review-card]'));
+      const total = originals.length;
+      const cloneCount = Math.min(3, total);
+      const offset = cloneCount;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const makeClone = (card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('button, a').forEach((el) => el.setAttribute('tabindex', '-1'));
+        return clone;
+      };
+      originals.slice(-cloneCount).forEach((card) => track.insertBefore(makeClone(card), track.firstChild));
+      originals.slice(0, cloneCount).forEach((card) => track.appendChild(makeClone(card)));
+
+      // Se a foto de quem avaliou não carregar, fica a bolinha com a inicial.
+      track.querySelectorAll('.review-avatar img').forEach((img) => {
+        const drop = () => img.remove();
+        img.addEventListener('error', drop);
+        if (img.complete && img.naturalWidth === 0) drop();
+      });
+
+      let pos = offset;
+      let timer = null;
+      let hovering = false;
+      let focusing = false;
+      let dragging = false;
+      let expanded = false;
+      let visible = false;
+
+      const step = () => {
+        const card = track.querySelector('[data-review-card]');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return card.offsetWidth + gap;
+      };
+      const logical = () => ((pos - offset) % total + total) % total;
+      const render = (animate = true) => {
+        track.style.transition = animate && !reducedMotion ? 'transform .65s cubic-bezier(.22,.61,.36,1)' : 'none';
+        track.style.transform = `translateX(${-pos * step()}px)`;
+        if (progress) progress.style.width = `${((logical() + 1) / total) * 100}%`;
+      };
+      const normalize = () => {
+        if (pos >= offset + total) { pos -= total; render(false); }
+        else if (pos < offset) { pos += total; render(false); }
+      };
+      const paused = () => hovering || focusing || dragging || expanded || !visible || document.hidden || reducedMotion;
+      const schedule = () => {
+        clearTimeout(timer);
+        if (paused()) return;
+        // A tela fica parada por 3 segundos antes de passar para o próximo depoimento.
+        timer = setTimeout(() => {
+          pos += 1;
+          render(true);
+          setTimeout(() => { normalize(); schedule(); }, reducedMotion ? 0 : 680);
+        }, 3000);
+      };
+
+      track.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-review-more]');
+        if (!button) return;
+        const card = button.closest('[data-review-card]');
+        const open = card.classList.toggle('is-expanded');
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'Ler menos' : 'Ler mais';
+        expanded = track.querySelector('.review-card.is-expanded') !== null;
+        if (expanded) clearTimeout(timer); else schedule();
+      });
+
+      let startX = 0;
+      let startTransform = 0;
+      let moved = false;
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('button, a')) return;
+        dragging = true;
+        moved = false;
+        startX = event.clientX;
+        startTransform = -pos * step();
+        clearTimeout(timer);
+        viewport.setPointerCapture(event.pointerId);
+      });
+      viewport.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 6) moved = true;
+        if (!moved) return;
+        track.style.transition = 'none';
+        track.style.transform = `translateX(${startTransform + delta}px)`;
+      });
+      const endDrag = (event) => {
+        if (!dragging) return;
+        dragging = false;
+        const delta = event.clientX - startX;
+        if (moved) pos -= Math.round(delta / step());
+        render(true);
+        setTimeout(() => { normalize(); schedule(); }, reducedMotion ? 0 : 680);
+      };
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+
+      carousel.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); });
+      carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+      carousel.addEventListener('focusin', () => { focusing = true; clearTimeout(timer); });
+      carousel.addEventListener('focusout', () => { focusing = false; schedule(); });
+      document.addEventListener('visibilitychange', schedule);
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        schedule();
+      }, { threshold: 0.25 }).observe(carousel);
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => render(false), 120);
+      });
+
+      render(false);
+      schedule();
+    }
+  </script>
 
   <section class="section section--dark" aria-labelledby="process-title">
     <div class="container split split--equal">
