@@ -16,6 +16,26 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'higienizacao-de-ar-condicionado-em-sao-jose-dos-campos',
+    title: 'Higienização de ar-condicionado em São José dos Campos',
+    description:
+      'Higienização e limpeza de ar-condicionado em São José dos Campos, conforme o tipo de aparelho e a necessidade identificada na avaliação do equipamento.',
+    date: '2026-12-31',
+    paragraphs: [
+      'Filtro sujo é só a parte visível. Com o uso, o ar-condicionado acumula sujeira também nas partes internas do equipamento.',
+      'A AJP Refrigeração realiza higienização e limpeza de ar-condicionado em São José dos Campos, conforme o tipo de aparelho e a necessidade identificada na avaliação.',
+      'A frequência ideal varia com o uso, o ambiente e a orientação do fabricante. Para consultar, informe o modelo do aparelho e onde ele está instalado.',
+    ],
+    image:
+      'https://lh3.googleusercontent.com/p/AF1QipN3ytTiOJUHLEV4WEc3P-7ynaemdpBaEB7SvCBg=w1200',
+    imageAlt: 'Higienização de ar-condicionado da AJP Refrigeração em São José dos Campos',
+    serviceSlug: 'higienizacao-de-ar-condicionado',
+    googlePostUrl:
+      'https://local.google.com/place?id=15944358797666874442&use=posts&lpsid=CAIQACoeChxtc3BfaDpyXzduSkVUR01UWW1NZ1NvazMyR0FR',
+    googlePostName:
+      'accounts/106010659969720766631/locations/3984262458105577973/localPosts/2110854360016038836',
+  },
+  {
     slug: 'conserto-de-ar-condicionado-em-sao-jose-dos-campos',
     title: 'Conserto de ar-condicionado em São José dos Campos',
     description:
